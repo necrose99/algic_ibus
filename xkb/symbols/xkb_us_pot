@@ -1,0 +1,8 @@
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    include "us(intl)"
+    name[Group1] = "Potawatomi (US-International)";
+};
+// KB ALIAS 
+// éscobegon :  cabbage  is handled by 
+// standard US-INTERNATIONAL 
