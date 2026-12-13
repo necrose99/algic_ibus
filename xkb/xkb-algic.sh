@@ -205,3 +205,9 @@ main_menu() {
 
 main_menu
 
+######
+#REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+#SYMBOLS_DIR="$REPO_DIR/symbols"
+#RULES_FRAG_DIR="$REPO_DIR/rules"
+#FRAGMENT_PY="$REPO_DIR/do-fragment.py"
+
