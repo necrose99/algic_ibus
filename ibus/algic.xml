@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component>
+  <name>org.freedesktop.IBus.Algic</name>
+  <description>Algic / Algonquian Input Methods</description>
+  <exec>/usr/libexec/ibus-engine-simple</exec>
+  <version>0.1.0</version>
+  <author>necrose99</author>
+  <license>GPL</license>
+  <homepage>https://github.com/necrose99/algic_ibus</homepage>
+  <textdomain>ibus-algic</textdomain>
+  <engines>
+    <engine>
+      <name>xkb:us:mia:mia</name>
+      <language>mia</language>
+      <license>GPL</license>
+      <layout>xkb_us_mia</layout>
+      <longname>Myaamia (US-MIA)</longname>
+      <description>Myaamia / Miami-Illinois (US-International + š)</description>
+      <rank>99</rank>
+    </engine>
+    <engine>
+      <name>xkb:us:pot:pot</name>
+      <language>pot</language>
+      <license>GPL</license>
+      <layout>xkb_us_pot</layout>
+      <longname>Potawatomi (US-POT)</longname>
+      <description>Potawatomi (US-International)</description>
+      <rank>99</rank>
+    </engine>
+  </engines>
+</component>
