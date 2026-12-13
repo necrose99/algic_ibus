@@ -1,0 +1,13 @@
+#/usr/share/X11/xkb/symbols/xkb_us_mia
+# 
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    include "us(intl)"
+    key <AC02> { [ s, S, scaron, Scaron ] };
+};
+
+# niišwi newee # big thanks , 
+#šaahšaakweehsi-  garter snake 🐍
+### on Android its pretty easy but windows or Linux...
+#*(Type `Right Alt + s` -> `š`, `Right Alt + Shift + s` -> `Š`.)* 2.  
+#**Make it appear in Desktop Settings (GNOME / KDE / XFCE /
