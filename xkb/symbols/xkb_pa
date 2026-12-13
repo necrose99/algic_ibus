@@ -1,0 +1,22 @@
+// Proto-Algonquian (Bloomfield / Goddard Reconstruction)
+// Extends US-International with *š, *č, *θ, *ɬ, *ʔ, and vowel length (· / ː)
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    include "us(intl)"
+    name[Group1] = "Proto-Algonquian (Historical Reconstruction)";
+
+    // Sibilants & Affricates: AltGr+s -> š, AltGr+c -> č
+    key <AC02> { [ s, S, scaron, Scaron ] };
+    key <AB03> { [ c, C, ccaron, Ccaron ] };
+
+    // Dental & Lateral Fricatives: AltGr+t -> θ, AltGr+l -> ɬ
+    key <AD05> { [ t, T, Greek_theta, Greek_THETA ] };
+    key <AC09> { [ l, L, U026C, U023D ] };
+
+    // Glottal stop (ʔ): AltGr+' -> ʔ (keeps dead_acute on ' / ")
+    key <AC11> { [ dead_acute, dead_diaeresis, U0294, apostrophe ] };
+
+    // Vowel length markers: AltGr+. -> · (Bloomfield raised dot), AltGr+; -> ː (IPA length)
+    key <AB09> { [ period, greater, periodcentered, dead_abovedot ] };
+    key <AC10> { [ semicolon, colon, U02D0, dead_macron ] };
+};
