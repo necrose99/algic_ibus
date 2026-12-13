@@ -1,0 +1,14 @@
+<!-- /usr/share/X11/xkb/rules/evdev.xml.mia -->
+<!-- simple xwayland  kb fix -->
+<!--~/.config/xkb/rules/evdev.xml -->
+<layout>
+  <configItem>
+    <name>xkb_us_mia</name>
+    <shortDescription>mia</shortDescription>
+    <description>English (US, Myaamia / Algic)</description>
+    <languageList>
+      <iso639Id>eng</iso639Id>
+      <iso639Id>mia</iso639Id>
+    </languageList>
+  </configItem>
+</layout>
