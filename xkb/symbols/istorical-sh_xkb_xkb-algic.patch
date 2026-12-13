@@ -1,0 +1,62 @@
+--- a/xkb/xkb-algic.sh
++++ b/xkb/xkb-algic.sh
+@@ -21,9 +21,9 @@
+     local dest="$target_home/.config/xkb"
+ 
+     mkdir -p "$dest/symbols" "$dest/rules"
+-    # Symlink or copy symbol files from repo
+     for sym in "$REPO_DIR"/symbols/*; do
+         [[ -e "$sym" ]] || continue
+-        cp -f "$sym" "$dest/symbols/"
++        # Symlink for personal user homes; copy for /etc/skel
++        if [[ "$target_home" == "/etc/skel" ]]; then
++            cp -f "$sym" "$dest/symbols/"
++        else
++            ln -sf "$sym" "$dest/symbols/"
++        fi
+     done
+ 
+     cat > "$dest/rules/evdev.xml" <<'EOF'
+@@ -165,13 +169,29 @@
+     esac
+ }
+ 
++menu_historical() {
++    local choice
++    choice=$("$UI_TOOL" --stdout --menu "Historical / Reconstructed Proto-Languages" 15 68 5 \
++        "1" "Proto-Algonquian (PA) [xkb_pa: *š *č *θ *ɬ *ʔ · ː]" \
++        "2" "Proto-Algic (PA + Wiyot/Yurok) [xkb_pa]" \
++        "I" "Note: Proto-Algonquian.map is WIP (cognate key tuning)" \
++        "B" "Back to Main Menu") || return
++
++    case "$choice" in
++        1) activate_layout "Proto-Algonquian (Reconstruction)" "xkb_pa" ;;
++        2) activate_layout "Proto-Algic (Reconstruction)" "xkb_pa" ;;
++        I) "$UI_TOOL" --msgbox "Proto-Algonquian.map covers Bloomfield (*·, *š, *č, *θ) and Goddard (*ɬ, *ʔ) conventions. Additional cognate/cluster keys are on the TODO list." 9 64 ;;
++        B) return ;;
++    esac
++}
++
+ main_menu() {
+     while true; do
+         local choice
+-        choice=$("$UI_TOOL" --stdout --menu "Algic / Algonquian XKB & Skeleton Manager (WIP)" 19 68 10 \
++        choice=$("$UI_TOOL" --stdout --menu "Algic / Algonquian XKB & Skeleton Manager (WIP)" 20 68 11 \
+             "1" "Eastern Algonquian Languages" \
+             "2" "Carolinas Algonquian Languages" \
+             "3" "Central Algonquian Languages (MIA, POT, SJW, OJI...)" \
+             "4" "Plains Algonquian Languages (BLA, CHY, ARP...)" \
+             "5" "Western Algic Languages (Wiyot, Yurok)" \
+             "6" "Canadian Algonquian (Roman / Non-Syllabic)" \
++            "7" "Historical / Proto-Algonquian (WIP)" \
+             "S" "Deploy XKB Skeleton to Current User (~/.config/xkb)" \
+             "K" "Deploy XKB Skeleton to /etc/skel (Root)" \
+             "X" "Merge XML Fragment into System evdev.xml (Root)" \
+@@ -184,6 +204,7 @@
+             4) menu_plains ;;
+             5) menu_western ;;
+             6) menu_canadian ;;
++            7) menu_historical ;;
+             S) deploy_user_skel "$HOME" ;;
+             K) deploy_user_skel "/etc/skel" "root" ;;
+             X)
