@@ -1,0 +1,10 @@
+<layout>
+  <configItem>
+    <name>xkb_pa</name>
+    <shortDescription>pa</shortDescription>
+    <description>Proto-Algonquian (Historical Reconstruction)</description>
+    <languageList>
+      <iso639Id>alg</iso639Id>
+    </languageList>
+  </configItem>
+</layout>
