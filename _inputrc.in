@@ -1,15 +1,45 @@
-# Algic Language Keystroke Mapping Matrix
+# ==============================================================================
+# _inputrc.in — Algic / Algonquian GNU Readline Master Template
+# Aliases supported: us-intl (us-intl-dead, en-us-intl, us(intl), 00020409)
+#                    us-altgr-intl (us(altgr-intl), us-intl-nodead)
+# ==============================================================================
 
-# Core Diacritics (Myaamia / Potawatomi)
+# Preserve 8-bit UTF-8 characters instead of stripping/converting meta bits
+set meta-flag on
+set input-meta on
+set output-meta on
+set convert-meta off
+
+# ------------------------------------------------------------------------------
+# Base Layout Layer (Uncomment ONE matching your active layout alias)
+# ------------------------------------------------------------------------------
+$include ~/.inputrc_us_intl_dead
+# $include ~/.inputrc_us_altgr_intl
+
+# ------------------------------------------------------------------------------
+# Algic / Algonquian Extensions (Shared across terminal profiles)
+# ------------------------------------------------------------------------------
+# Core Diacritics (Myaamia / Potawatomi), used in Fox/Sac
+# Etc...
 "\es": "š"
+"\eS": "Š"
 "\ez": "ž"
+"\eZ": "Ž"
 "\ec": "č"
-"\ea": "ā"
-"\ee": "ē"
-"\ei": "ī"
-"\eo": "ō"
-"'e": "é"
-"'E": "É"
+"\eC": "Č"
+
+"\el": "ɬ"    # Voiceless lateral fricative (Proto-Algonquian / Central)
+"\eL": "Ƚ"
+"\et": "θ"    # Theta (Shawnee / Sauk / Proto-Algonquian)
+"\eT": "Θ"
+"\eq": "ʔ"    # Glottal stop
+"\e.": "·"    # Raised dot for vowel length
+# California Isolates Extensions (Yurok / Wiyot)
+"\eg": "ɣ"  # Alt + g -> Gamma/Fricative g
+
+### Myaamia others Historical context 
+"\e8": "ȣ"    # Jesuit ou/w ligature (Archival Myaamia)
+
 
 # Proto-Algonquian & Central Dialect Extensions
 "\el": "ɬ"  # Alt + l -> Voiceless lateral fricative (Proto-Algonquian)
@@ -17,5 +47,3 @@
 "\et": "θ"  # Alt + t -> Theta (Shawnee / Sauk)
 "\eq": "ʔ"  # Alt + q -> Glottal Stop
 
-# California Isolates Extensions (Yurok / Wiyot)
-"\eg": "ɣ"  # Alt + g -> Gamma/Fricative g
