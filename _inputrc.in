@@ -20,7 +20,7 @@ $include ~/.inputrc_us_intl_dead
 # Algic / Algonquian Extensions (Shared across terminal profiles)
 # ------------------------------------------------------------------------------
 # Core Diacritics (Myaamia / Potawatomi), used in Fox/Sac
-# Etc...
+# Etc... Meskwaki/Sauk).
 "\es": "š"
 "\eS": "Š"
 "\ez": "ž"
